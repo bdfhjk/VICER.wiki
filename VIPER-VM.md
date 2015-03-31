@@ -4,7 +4,7 @@ Maszyna wirtualna VIPERa jest w stanie przetwarzać a'la bajtkod kod w formie op
 Cykl życia VM: przy inicjowaniu programu tworzony jest obiekt reprezentujący jego pamięć (mapowanie lokacja -> wartość). Obiekt ten jest opisany w module `Memory`. Oprócz tego tworzone jest środowisko globalne (`Environment`), a następnie w tym środowisku umieszczane są wartości początkowe zmiennych i wartości funkcji.
 Dalej pozostaje już tylko uruchomić bezparametrową funkcję `main`. Program kończy się, gdy stos wywołań będzie pusty.
 
-## Wykonanie funkcji ## 
+## Wykonanie funkcji ##
 Za przygotowanie funkcji do wykonania w maszynie wirtualnej służą funkcje w module `FunctionCall`. Przygotowanie funkcji polega na zdjęciu wymaganych argumentów ze stosu obecnie wywoływanej funkcji, stworzeniu nowego `ExecutionContext` i umieszczeniu go na stosie wywołań procesu, a następnie przygotowaniu środowiska nowo tworzonej funkcji w oparciu o jej szablon i wartości argumentów. Procesor przetwarzający kolejną instrukcję używa funkcji znajdującej się na stosie wywołań. Instrukcja `RETURN` powoduje zdjęcie obecnego kontekstu ze stosu i umieszczenie wartości wynikowej na stosie wykonania funkcji będącej poniżej. W przypadku braku takiej funkcji (pusty stos wywołania po `RETURN`) jest to traktowane jako kod wyjścia i umieszczane w zmiennej `process.exitCode`.
 
 ## Instrukcje maszynowe ##
